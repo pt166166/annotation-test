@@ -1,0 +1,211 @@
+.login-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #001529 100%, #003a8c 100%);
+  background: url('@/assets/images/login-bg.jpg') no-repeat fixed;
+  background-size: cover;
+
+  .login-header {
+    position: absolute;
+    z-index: 2;
+    margin: 3% 0 0 6%;
+    color: #f5f5f5;
+    animation: fade-in-up 1.2s ease forwards;
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+      line-height: 1;
+
+      .login-logo {
+        width: 46px;
+        height: 46px;
+        margin-right: 24px;
+        filter: drop-shadow(0 0 10px rgb(0 242 254 / 50%));
+      }
+
+      .promo-title {
+        position: relative;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: transparent;
+        text-shadow: 0 0 10px rgb(64 224 208 / 20%);
+        background: linear-gradient(90deg, #f5f5f5, #00a8ff);
+        background-clip: text;
+      }
+    }
+  }
+
+  .login-main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translate(-50%, -50%);
+
+    .login-form-wrapper {
+      background: rgb(0 0 0 / 10%);
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
+      backdrop-filter: blur(10px);
+      animation: appear 1.2s ease forwards;
+
+      .login-form-card {
+        position: relative;
+        width: 400px;
+        padding: 40px 36px 30px;
+
+        .form-title {
+          position: relative;
+          margin-bottom: 24px;
+          font-size: 24px;
+          font-weight: bold;
+          color: #f5f5f5;
+          text-align: center;
+          letter-spacing: 2px;
+
+          &::after {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            width: 60px;
+            height: 2px;
+            content: '';
+            background: #f5f5f5;
+            border-radius: 3px;
+            transform: translateX(-50%);
+          }
+        }
+      }
+
+      :deep(.login-form) {
+        .el-input__inner,
+        .el-form-item__label {
+          color: #f5f5f5;
+        }
+
+        .el-input__wrapper {
+          outline: none;
+          background: transparent;
+          border: 1px solid rgb(255 255 255 / 50%);
+          border-left: none;
+          box-shadow: none;
+        }
+
+        .el-input__inner {
+          outline: none;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+        }
+
+        .el-input-group__prepend {
+          font-size: 16px;
+          color: #f5f5f5;
+          outline: none;
+          background: transparent;
+          border: 1px solid rgb(255 255 255 / 50%);
+          border-right: none;
+          box-shadow: none;
+        }
+
+        .el-input__wrapper.is-focus {
+          box-shadow: none;
+        }
+      }
+
+      .login-button {
+        position: relative;
+        top: 12px;
+        overflow: hidden;
+        font-weight: 500;
+        background: linear-gradient(135deg, #00b4ff 0%, #0072ff 100%);
+        border: none;
+        border-radius: 6px;
+        transition: all 0.3s;
+
+        &::after {
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          content: '';
+          background: rgb(255 255 255 / 10%);
+          transform: rotate(30deg);
+          transition: all 0.6s ease;
+        }
+
+        &:not([disabled]):hover {
+          box-shadow: 0 0 15px rgb(0 168 255 / 50%);
+          transform: translateY(-2px);
+
+          &::after {
+            transform: rotate(30deg) translate(20%, 20%);
+          }
+        }
+      }
+    }
+  }
+
+  .login-footer {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(255 255 255 / 70%);
+
+    .copyright {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+
+      a {
+        color: rgb(255 255 255 / 70%);
+        text-decoration: underline;
+
+        &:hover {
+          color: #f5f5f5;
+        }
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  0% {
+    transform: translateX(50px) rotateY(90deg);
+  }
+
+  100% {
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

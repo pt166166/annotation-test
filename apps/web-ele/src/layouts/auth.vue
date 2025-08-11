@@ -1,0 +1,18 @@
+<template>
+  <!-- :page-description="$t('authentication.pageDesc')"
+    :page-title="$t('authentication.pageTitle')" -->
+  <AuthPageLayout :app-name="appName" :logo="logo">
+    <!-- 自定义工具栏 -->
+    <!-- <template #toolbar></template> -->
+  </AuthPageLayout>
+</template>
+
+<script lang="ts" setup>
+import { computed } from 'vue'
+
+import { AuthPageLayout } from '@vben/layouts'
+import { preferences } from '@vben/preferences'
+
+const appName = computed(() => preferences.app.name)
+const logo = computed(() => preferences.logo.source)
+</script>

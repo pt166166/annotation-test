@@ -1,0 +1,51 @@
+export const predicColumns: any = [
+  { field: 'task_id', title: '任务ID' },
+  { field: 'task_name', title: '任务名称' },
+  { field: 'road_name', title: '路段信息' },
+  { field: 'asset_count', title: '应巡资产数量' },
+  { field: 'ai_asset_count', title: '实际巡检资产数量', width: 130 },
+  { field: 'task_time', title: '任务时间', width: 130 },
+  { field: 'status', title: '巡检状态' },
+  { field: 'lables', title: '算法标签数量' },
+  { field: 'model_name', title: '应用模型' },
+  {
+    field: 'difference',
+    title: '差异说明',
+    fixed: 'right',
+    slots: { default: 'difference' },
+    width: 160,
+  },
+  {
+    field: 'action',
+    title: '操作',
+    fixed: 'right',
+    slots: { default: 'action' },
+    width: 100,
+  },
+]
+
+export const resultColumns: any = [
+  { field: 'task_id', title: '任务ID' },
+  { field: 'task_name', title: '任务名称' },
+  { field: 'asset_name', title: '巡检资产名称' },
+  { field: 'asset_pos', title: '位置信息' },
+  { field: 'task_time', title: '任务时间', width: 130 },
+  { field: 'ai_asset_count', title: '识别数量' },
+  { field: 'ai_asset_err_count', title: '识别异常数量' },
+  { field: 'lables', title: '标签数量' },
+  { field: 'model_name', title: '应用模型' },
+  {
+    field: 'difference',
+    title: '差异说明',
+    fixed: 'right',
+    slots: { default: 'difference' },
+    width: 160,
+  },
+  {
+    field: 'action',
+    title: '操作',
+    fixed: 'right',
+    slots: { default: 'action' },
+    width: 100,
+  },
+]
